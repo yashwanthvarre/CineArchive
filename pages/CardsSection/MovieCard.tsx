@@ -1,9 +1,20 @@
-import { Card, CardBody, Text, Image, Flex } from "@chakra-ui/react";
+import {
+  Badge,
+  Card,
+  CardBody,
+  CardHeader,
+  Flex,
+  Image,
+  Stack,
+  Text,
+} from "@chakra-ui/react";
 
 interface Movie {
   name: string;
-  title?: string;
-  poster?: string;
+  title: string;
+  poster: string;
+  rating: number;
+  overview: string;
 }
 
 interface MovieCardProps {
@@ -12,20 +23,45 @@ interface MovieCardProps {
 
 const MovieCard = ({ movie }: MovieCardProps) => {
   return (
-    <Card backgroundColor="none">
-      <CardBody backgroundColor="black" borderRadius={10}>
-        <Text color="white" fontWeight="bold" marginBottom="1rem">
-          {movie.name}
-        </Text>
+    <Card
+      height="100%"
+      bg="whiteAlpha.100"
+      border="1px solid"
+      borderColor="whiteAlpha.200"
+      borderRadius="2xl"
+      overflow="hidden"
+      transition="transform 0.2s ease, box-shadow 0.2s ease"
+      _hover={{ transform: "translateY(-4px)", boxShadow: "2xl" }}
+    >
+      <CardHeader pb={0}>
+        <Flex alignItems="center" justifyContent="space-between" gap={3}>
+          <Text color="white" fontWeight="bold" fontSize="lg">
+            {movie.name}
+          </Text>
+          <Badge colorScheme="yellow" borderRadius="full" px={2.5} py={1}>
+            {movie.rating.toFixed(1)}
+          </Badge>
+        </Flex>
+      </CardHeader>
+      <CardBody display="flex" flexDirection="column" gap={4}>
         <Flex justifyContent="center">
           <Image
-            borderRadius={50}
+            borderRadius="xl"
             src={movie.poster}
-            alt={movie.poster}
-            color="white"
+            alt={`${movie.title} poster`}
             objectFit="cover"
+            width="100%"
+            height="280px"
           />
         </Flex>
+        <Stack spacing={2}>
+          <Text color="gray.100" fontSize="sm" fontWeight="semibold">
+            {movie.title}
+          </Text>
+          <Text color="gray.300" fontSize="sm" noOfLines={4}>
+            {movie.overview}
+          </Text>
+        </Stack>
       </CardBody>
     </Card>
   );
