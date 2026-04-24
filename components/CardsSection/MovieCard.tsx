@@ -4,18 +4,12 @@ import {
   CardBody,
   CardHeader,
   Flex,
+  HStack,
   Image,
   Stack,
   Text,
 } from "@chakra-ui/react";
-
-interface Movie {
-  name: string;
-  title: string;
-  poster: string;
-  rating: number;
-  overview: string;
-}
+import { Movie } from "../../types/movie";
 
 interface MovieCardProps {
   movie: Movie;
@@ -58,9 +52,27 @@ const MovieCard = ({ movie }: MovieCardProps) => {
           <Text color="gray.100" fontSize="sm" fontWeight="semibold">
             {movie.title}
           </Text>
+          <HStack spacing={2} flexWrap="wrap">
+            <Badge colorScheme="blue" borderRadius="full" px={2}>
+              {movie.year}
+            </Badge>
+            <Badge colorScheme="teal" borderRadius="full" px={2}>
+              {movie.language}
+            </Badge>
+            <Badge colorScheme="pink" borderRadius="full" px={2}>
+              {movie.industry}
+            </Badge>
+          </HStack>
           <Text color="gray.300" fontSize="sm" noOfLines={4}>
             {movie.overview}
           </Text>
+          <HStack spacing={2} flexWrap="wrap">
+            {movie.tags.map((tag) => (
+              <Badge key={tag} variant="subtle" colorScheme="gray" px={2}>
+                {tag}
+              </Badge>
+            ))}
+          </HStack>
         </Stack>
       </CardBody>
     </Card>

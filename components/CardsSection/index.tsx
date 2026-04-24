@@ -1,28 +1,28 @@
 import {
   Badge,
-  Box,
+  Button,
   Flex,
   Heading,
   SimpleGrid,
   Stack,
   Text,
 } from "@chakra-ui/react";
+import { Movie } from "../../types/movie";
 import MovieCard from "./MovieCard";
-
-interface Movie {
-  name: string;
-  title: string;
-  poster: string;
-  rating: number;
-  overview: string;
-}
 
 interface CardsSectionProps {
   movies: Movie[];
   searchQuery: string;
+  hasActiveFilters: boolean;
+  onClearFilters: () => void;
 }
 
-const CardsSection = ({ movies, searchQuery }: CardsSectionProps) => {
+const CardsSection = ({
+  movies,
+  searchQuery,
+  hasActiveFilters,
+  onClearFilters,
+}: CardsSectionProps) => {
   const featuredMovie = movies.reduce<Movie | null>((topMovie, currentMovie) => {
     if (!topMovie || currentMovie.rating > topMovie.rating) {
       return currentMovie;
@@ -67,22 +67,63 @@ const CardsSection = ({ movies, searchQuery }: CardsSectionProps) => {
                 IMDb-inspired rating: {featuredMovie.rating.toFixed(1)} / 10
               </Text>
             </Stack>
-            <Box
-              alignSelf="stretch"
-              minW={{ base: "100%", md: "240px" }}
-              borderRadius="2xl"
-              bgImage={`linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.7)), url(${featuredMovie.poster})`}
-              bgSize="cover"
-              bgPosition="center"
-              minH={{ base: "240px", md: "100%" }}
-            />
+            <Flex
+              direction="column"
+              justify="space-between"
+              gap={4}
+              minW={{ base: "100%", md: "280px" }}
+            >
+              <Flex gap={2} flexWrap="wrap">
+                <Badge colorScheme="blue" borderRadius="full" px={2}>
+                  {featuredMovie.year}
+                </Badge>
+                <Badge colorScheme="teal" borderRadius="full" px={2}>
+                  {featuredMovie.language}
+                </Badge>
+                <Badge colorScheme="pink" borderRadius="full" px={2}>
+                  {featuredMovie.industry}
+                </Badge>
+              </Flex>
+              <Flex gap={2} flexWrap="wrap">
+                {featuredMovie.tags.map((tag) => (
+                  <Badge key={tag} variant="subtle" colorScheme="gray" px={2}>
+                    {tag}
+                  </Badge>
+                ))}
+              </Flex>
+              <Flex
+                flex="1"
+                borderRadius="2xl"
+                bgImage={`linear-gradient(rgba(0,0,0,0.2), rgba(0,0,0,0.7)), url(${featuredMovie.poster})`}
+                bgSize="cover"
+                bgPosition="center"
+                minH={{ base: "240px", md: "280px" }}
+              />
+            </Flex>
           </Flex>
         ) : null}
 
         <Stack spacing={2}>
-          <Heading color="white" size="lg">
-            {searchQuery ? "Search results" : "Curated collection"}
-          </Heading>
+          <Flex
+            justifyContent="space-between"
+            alignItems={{ base: "flex-start", md: "center" }}
+            gap={4}
+            flexDirection={{ base: "column", md: "row" }}
+          >
+            <Heading color="white" size="lg">
+              {searchQuery ? "Search results" : "Curated collection"}
+            </Heading>
+            <Flex gap={3} flexWrap="wrap">
+              <Badge colorScheme="green" px={3} py={1} borderRadius="full">
+                {movies.length} visible titles
+              </Badge>
+              {featuredMovie ? (
+                <Badge colorScheme="purple" px={3} py={1} borderRadius="full">
+                  Top rating {featuredMovie.rating.toFixed(1)}
+                </Badge>
+              ) : null}
+            </Flex>
+          </Flex>
           <Text color="gray.300">
             {searchQuery
               ? `Results for "${searchQuery.trim()}"`
@@ -108,6 +149,17 @@ const CardsSection = ({ movies, searchQuery }: CardsSectionProps) => {
               <Text color="gray.300">
                 Try another title or keyword from a movie description.
               </Text>
+              {hasActiveFilters ? (
+                <Button
+                  alignSelf="center"
+                  size="sm"
+                  colorScheme="yellow"
+                  variant="outline"
+                  onClick={onClearFilters}
+                >
+                  Clear all filters
+                </Button>
+              ) : null}
             </Stack>
           </Flex>
         ) : null}
