@@ -1,126 +1,67 @@
 # CineArchive
 
-CineArchive is a curated movie discovery experience focused on iconic Indian cinema. It is built as a frontend portfolio project that demonstrates responsive UI composition, structured content modeling, and filterable catalog workflows with Next.js and TypeScript.
+[![CI](https://github.com/yashwanthvarre/CineArchive/actions/workflows/ci.yml/badge.svg)](https://github.com/yashwanthvarre/CineArchive/actions/workflows/ci.yml)
 
-## Why this project matters
+A curated catalog of iconic Indian films with full-text search, combinable filters, and sorting. Built with Next.js, TypeScript and Chakra UI.
 
-This repository is one of the stronger matches for a senior frontend resume because it shows:
-
-- React and Next.js page composition with TypeScript
-- reusable component architecture instead of a single-file demo
-- structured filtering and sorting logic extracted into utilities
-- polished catalog UX with search, metadata filters, and empty states
-- production-minded cleanup that allows the app to build successfully
-
-## Problem statement
-
-Most movie-gallery demos stop at rendering cards from a static JSON file. The goal here is to turn a simple dataset into a recruiter-facing frontend project with stronger information architecture, clearer user workflows, and better evidence of engineering quality.
+![CineArchive home page](docs/screenshot.png)
 
 ## Features
 
-- full-text search across title, overview, language, industry, and tags
-- filter controls for language, industry, and category
-- sorting options for featured, rating, latest release, and alphabetical order
-- featured movie spotlight for the strongest title in the current result set
-- richer card metadata including year, language, industry, and theme tags
-- reset and empty-state flows for faster exploration
-- responsive layout built with Chakra UI
+- **Search** across title, overview, language, industry and tags, case-insensitive and updating as you type
+- **Filters** by language, film industry and category, which combine with each other and with search
+- **Sorting** by featured, rating, newest or title
+- **Featured pick:** the top-rated title in the current results gets a spotlight card
+- **Empty state** with a one-click "clear all filters", plus a reset control in the header
+- **Responsive** grid from one column on phones to four on desktop
 
 ## Tech stack
 
-- Next.js 14
-- TypeScript
-- Chakra UI
-- React
+| | |
+|---|---|
+| Framework | Next.js 14 (pages router, statically prerendered) |
+| Language | TypeScript |
+| UI | Chakra UI + Emotion |
+| Testing | Jest, React Testing Library, user-event |
+| CI | GitHub Actions (tests + production build) |
 
 ## Architecture
 
-The project is intentionally split into clear frontend layers:
-
-- `pages/index.tsx`: page-level state and orchestration
-- `components/NavBar`: search, filters, sorting, and result count UI
-- `components/CardsSection`: featured state, collection summary, and empty-state handling
-- `components/CardsSection/MovieCard.tsx`: reusable presentational card
-- `utils/movieFilters.ts`: pure filtering and sorting logic
-- `types/movie.ts`: shared movie contract
-- `data/movies.json`: curated catalog with structured metadata
-
-## Project structure
+All filtering and sorting is a single pure function, `filterAndSortMovies`, so it can be tested without rendering. The page component only holds state and passes it down.
 
 ```text
-CineArchive/
-├── components/
-│   ├── CardsSection/
-│   └── NavBar/
-├── data/
-│   └── movies.json
-├── pages/
-│   ├── _app.tsx
-│   └── index.tsx
-├── public/assets/movies/
-├── types/
-│   └── movie.ts
-└── utils/
-    └── movieFilters.ts
+pages/index.tsx                 state: query, filters, sort → derives the visible list
+├── components/NavBar           search box, filter selects, sort, result count, reset
+└── components/CardsSection     featured card, collection header, empty state, grid
+    └── MovieCard.tsx           presentational card
+utils/movieFilters.ts           buildMovieOptions() + filterAndSortMovies() (pure)
+types/movie.ts                  shared Movie type for components and JSON data
+data/movies.json                the catalog
+theme/index.ts                  Chakra theme (dark palette)
 ```
 
 ## Getting started
 
-### Prerequisites
-
-- Node.js 18+
-- npm
-
-### Install and run
-
 ```bash
 npm install
-npm run dev
+npm run dev        # http://localhost:3000
+npm run build      # production build
 ```
 
-Open `http://localhost:3000`.
+Requires Node.js 18+.
 
-### Production verification
+## Testing
 
 ```bash
-npm run build
+npm test                 # 18 tests
+npm run test:coverage
 ```
 
-## Engineering decisions
+- **Unit tests** (`__tests__/movieFilters.test.ts`) cover option building, search across every field, combined filters, each sort order, input immutability, and a data-integrity check on the whole catalog (unique names, valid ratings and years, required metadata).
+- **Component tests** (`__tests__/Home.test.tsx`) render the full page and act like a user: typing a search, picking a language, reaching the empty state and clearing it, and resetting every control. They also check that every poster has alt text.
 
-- Moved reusable UI out of `pages/` so Next.js no longer treats internal components as routes during production builds.
-- Added a shared `Movie` type to keep component props and JSON-backed data aligned.
-- Extracted filter and sort behavior into a utility module so the page component remains focused on state orchestration.
-- Expanded the dataset with metadata that supports more realistic browsing workflows.
+## Roadmap
 
-## Results achieved
-
-- Fixed the production build by removing component-route collisions caused by placing reusable UI under `pages/`.
-- Upgraded the browsing experience from search-only to multi-filter and multi-sort exploration.
-- Improved maintainability by introducing typed data contracts and centralized filtering logic.
-- Added clearer recruiter-facing documentation around architecture, decisions, and verified outcomes.
-
-## Evidence
-
-- `npm install` completed successfully after a clean dependency reinstall.
-- `npm run build` completes successfully and generates a static production build.
-- Direct ESLint run passes for `pages`, `components`, `utils`, and `types`.
-
-## Limitations
-
-- Some poster assets still come from external URLs rather than a fully local asset pipeline.
-- There are no automated UI tests yet for the filter combinations and empty-state flow.
-- The catalog is still static and does not use a backend or CMS.
-
-## Future improvements
-
-- Add automated tests for filtering, sorting, and no-results behavior
-- Replace remote poster URLs with a consistent local image strategy
-- Add screenshots or a deployed demo URL
-- Introduce analytics or persisted preferences for returning users
-
-## Resume-ready highlights
-
-- Built a responsive Next.js and TypeScript movie discovery interface with structured filtering, sorting, and reusable UI components.
-- Refactored component boundaries and route structure to fix production build issues and improve maintainability.
-- Modeled richer catalog metadata and centralized client-side filtering logic to create a more credible product workflow.
+- Serve every poster locally (some still load from external URLs)
+- Sync filters to the URL query string so filtered views can be shared
+- Deploy a public demo

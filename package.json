@@ -7,30 +7,32 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "next lint",
+    "test": "jest",
+    "test:coverage": "jest --coverage"
   },
   "dependencies": {
     "@chakra-ui/react": "^2.8.2",
     "@emotion/react": "^11.13.3",
     "@emotion/styled": "^11.13.0",
-    "@fullpage/react-fullpage": "^0.1.44",
-    "@reduxjs/toolkit": "^2.2.7",
     "framer-motion": "^11.7.0",
-    "fullpage.js": "^4.0.29",
     "next": "14.2.13",
     "react": "^18",
-    "react-dom": "^18",
-    "react-fullpage": "^0.1.19",
-    "react-redux": "^9.1.2",
-    "redux": "^5.0.1"
+    "react-dom": "^18"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^14.3.1",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/jest": "^29.5.14",
     "@types/node": "^20.17.10",
     "@types/react": "^19.0.2",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "15.1.2",
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0",
     "typescript": "^5.7.2"
   }
 }
